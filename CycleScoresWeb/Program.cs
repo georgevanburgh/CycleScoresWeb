@@ -32,6 +32,14 @@ builder.Services.AddSingleton<IPDFGeneratorService, PDFGeneratorService>();
 
 var app = builder.Build();
 
+if (app.Environment.IsDevelopment())
+{
+    using var scope = app.Services.CreateScope();
+    var db = scope.ServiceProvider.GetRequiredService<CycleScoresWebContext>();
+    db.Database.Migrate();
+    SeedData.Initialize(db);
+}
+
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
