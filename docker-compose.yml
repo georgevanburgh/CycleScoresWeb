@@ -21,5 +21,15 @@ services:
       retries: 10
       start_period: 30s
 
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite:latest
+    container_name: cyclescores-blob
+    command: "azurite-blob --blobHost 0.0.0.0 --skipApiVersionCheck"
+    ports:
+      - "10000:10000"
+    volumes:
+      - azurite-data:/data
+
 volumes:
   mssql-data:
+  azurite-data:

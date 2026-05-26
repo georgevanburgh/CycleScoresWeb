@@ -1,5 +1,4 @@
-﻿using Azure.Identity;
-using Azure.Storage.Blobs;
+﻿using Azure.Storage.Blobs;
 using Azure.Storage.Blobs.Models;
 using CycleScoresWeb.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -25,12 +24,9 @@ namespace CycleScoresWeb.Services
         private BlobServiceClient _blobServiceClient;
         private BlobContainerClient _blobContainerClient;
 
-        public PDFGeneratorService()
+        public PDFGeneratorService(BlobServiceClient blobServiceClient)
         {
-            _blobServiceClient = new BlobServiceClient(
-                new Uri("https://cyclescoresweb.blob.core.windows.net"),
-                new DefaultAzureCredential());
-
+            _blobServiceClient = blobServiceClient;
             _blobContainerClient = _blobServiceClient.GetBlobContainerClient("header-images");
         }
 

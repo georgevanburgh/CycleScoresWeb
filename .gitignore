@@ -9,8 +9,8 @@ Python/processed/*
 Python/output/*
 Python/finish/*
 Python/.env
-Data
-Data/*
+/Data
+/Data/*
 
 # User-specific files
 *.rsuser

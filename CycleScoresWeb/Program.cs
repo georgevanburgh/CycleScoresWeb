@@ -1,5 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Azure.Identity;
+using Azure.Storage.Blobs;
 using CycleScoresWeb.Data;
 using CycleScoresWeb.Services;
 using QuestPDF.Infrastructure;
@@ -27,6 +29,14 @@ else
 builder.Services.AddDbContext<CycleScoresWebContext>(options =>
     options.UseSqlServer(connection));
 
+var blobConnectionString = builder.Configuration.GetConnectionString("BlobStorage");
+builder.Services.AddSingleton(_ =>
+    string.IsNullOrEmpty(blobConnectionString)
+        ? new BlobServiceClient(
+            new Uri("https://cyclescoresweb.blob.core.windows.net"),
+            new DefaultAzureCredential())
+        : new BlobServiceClient(blobConnectionString));
+
 builder.Services.AddSingleton<ICommuniqueService, CommuniqueService>();
 builder.Services.AddSingleton<IPDFGeneratorService, PDFGeneratorService>();
 
@@ -38,6 +48,16 @@ if (app.Environment.IsDevelopment())
     var db = scope.ServiceProvider.GetRequiredService<CycleScoresWebContext>();
     db.Database.Migrate();
     SeedData.Initialize(db);
+
+    try
+    {
+        var blobServiceClient = scope.ServiceProvider.GetRequiredService<BlobServiceClient>();
+        await BlobSeedData.InitializeAsync(blobServiceClient, app.Environment.ContentRootPath);
+    }
+    catch (Exception ex)
+    {
+        app.Logger.LogWarning(ex, "Blob seeding skipped; is Azurite running? (docker compose up)");
+    }
 }
 
 // Configure the HTTP request pipeline.

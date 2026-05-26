@@ -1,5 +1,4 @@
-﻿using Azure.Identity;
-using Azure.Storage.Blobs;
+﻿using Azure.Storage.Blobs;
 using Azure.Storage.Blobs.Models;
 using CycleScoresWeb.Models;
 using NuGet.ProjectModel;
@@ -19,12 +18,9 @@ namespace CycleScoresWeb.Services
         private BlobContainerClient _blobContainerClient;
         private JsonSerializerOptions _options;
 
-        public CommuniqueService() 
+        public CommuniqueService(BlobServiceClient blobServiceClient)
         {
-            _blobServiceClient = new BlobServiceClient(
-                new Uri("https://cyclescoresweb.blob.core.windows.net"),
-                new DefaultAzureCredential());
-
+            _blobServiceClient = blobServiceClient;
             _blobContainerClient = _blobServiceClient.GetBlobContainerClient("communiques");
             _options = new JsonSerializerOptions
             {
