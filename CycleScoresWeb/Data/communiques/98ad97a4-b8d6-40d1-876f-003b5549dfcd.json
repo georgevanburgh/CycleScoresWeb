@@ -1,0 +1,15 @@
+{
+    "Event": "South London Grand Prix",
+    "Title": "Race Notice - Severe Weather Protocol",
+    "SubTitle": "Communiqué to All Teams",
+    "CommuniqueNumber": "021",
+    "CommuniqueType": 3,
+    "HeaderText": "Issued by the Chief Commissaire",
+    "BodyText": [
+        "The **Chief Commissaire** has issued the following notice regarding today's _Women Elite_ programme. All teams must acknowledge receipt at the [race office](https://example.com/race-office) before the first event.",
+        "### Schedule Adjustments\n\nDue to forecast crosswinds, the following changes apply:\n\n- The **Sprint Qualifying** session is brought forward by 30 minutes.\n- The _Omnium Points Race_ will run over a shortened distance.\n- Track access for warm-ups closes 10 minutes before each event.",
+        "### Rider Sign-On\n\n1. Collect your transponder from the race office.\n2. Sign on no later than **45 minutes** before your event.\n3. Report to the holding area when called by the commissaire.",
+        "### Revised Start Times\n\n| Event | Group | New Time |\n|-------|-------|---------:|\n| Sprint Qualifying | Women Elite | 13:00 |\n| Omnium Scratch | Women Elite | 14:15 |\n| Sprint Finals | Women Elite | 16:30 |",
+        "> **Note:** Helmets conforming to the current technical regulations are mandatory in all sessions. Riders without compliant equipment will `not` be permitted to start."
+    ]
+}

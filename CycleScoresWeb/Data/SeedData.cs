@@ -97,6 +97,7 @@ namespace CycleScoresWeb.Data
                     },
                     EventCommuniques = new List<CommuniqueSet>
                     {
+                        new CommuniqueSet { Id = 0, CommuniqueTitle = "Race Notice - Severe Weather Protocol", CommuniqueID = new Guid("98ad97a4-b8d6-40d1-876f-003b5549dfcd") },
                         new CommuniqueSet { Id = 0, CommuniqueTitle = "Omnium Points Race - Start List", CommuniqueID = new Guid("85656d18-1744-451a-824d-b335916ae9ea") },
                         new CommuniqueSet { Id = 0, CommuniqueTitle = "Sprint Finals - Result", CommuniqueID = new Guid("c0f8d69c-a806-4b5d-9b4d-21a47b580ca0") },
                     },
